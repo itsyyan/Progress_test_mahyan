@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:viewModels="clr-namespace:PT.ViewModels"
+             x:Class="PT.Views.ProfilePage"
+             Title="Profile">
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto, Auto, Auto, Auto, *" Padding="0">
+            
+            <!-- Header Section -->
+            <Grid Grid.Row="0" ColumnDefinitions="Auto, *" Padding="20" ColumnSpacing="20">
+                <!-- Profile Image with Border -->
+                <Border Grid.Column="0"
+                        Stroke="purple"
+                        StrokeThickness="3"
+                        HeightRequest="80"
+                        WidthRequest="80"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        StrokeShape="RoundRectangle 40">
+                    <Image Source="{Binding Profile.ProfileImage}"
+                           Aspect="AspectFill"
+                           HeightRequest="80"
+                           WidthRequest="80"/>
+                </Border>
+
+                <!-- Stats -->
+                <Grid Grid.Column="1" ColumnDefinitions="*, *, *" VerticalOptions="Center">
+                    <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center">
+                        <Label Text="{Binding Profile.PostsCount}" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        <Label Text="Posts" FontSize="12" TextColor="Gray" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
+                        <Label Text="{Binding Profile.FollowersCount}" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        <Label Text="Followers" FontSize="12" TextColor="Gray" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center">
+                        <Label Text="{Binding Profile.NetWorth}" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        <Label Text="Net Worth" FontSize="12" TextColor="Gray" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Grid>
+            </Grid>
+
+            <!-- Bio Section -->
+            <VerticalStackLayout Grid.Row="1" Padding="20,0,20,10" Spacing="5">
+                <Label Text="{Binding Profile.Name}" FontAttributes="Bold" FontSize="16"/>
+                <Label Text="{Binding Profile.Desc}" FontAttributes="None" FontSize="13"/>
+                
+                
+                <!-- Expander for Bio -->
+                <toolkit:Expander>
+                    <toolkit:Expander.Header>
+                        <Label Text="Read More" TextColor="#8A2BE2" FontSize="12"/>
+                    </toolkit:Expander.Header>
+                    <toolkit:Expander.Content>
+                        <Label Text="{Binding Profile.Bio}" TextColor="Gray" FontSize="14"/>
+                    </toolkit:Expander.Content>
+                </toolkit:Expander>
+            </VerticalStackLayout>
+
+            <!-- Stories Section -->
+            <CollectionView Grid.Row="2" 
+                            HorizontalOptions="Center"
+                            ItemsSource="{Binding Profile.Stories}"
+                            HeightRequest="100"
+                            SelectionMode="None"
+                            Margin="20,0">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Horizontal" ItemSpacing="15"/>
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout Spacing="5" WidthRequest="70">
+                            <Border Stroke="LightGray"
+                                    StrokeThickness="1"
+                                    HeightRequest="60"
+                                    WidthRequest="60"
+                                    StrokeShape="RoundRectangle 30"
+                                    HorizontalOptions="Center">
+                                <Image Source="{Binding Image}" Aspect="AspectFill"/>
+                            </Border>
+                            <Label Text="{Binding Title}" 
+                                   FontSize="10" 
+                                   HorizontalOptions="Center"
+                                   LineBreakMode="TailTruncation"/>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Posts Grid -->
+            <CollectionView Grid.Row="3"
+                            ItemsSource="{Binding Profile.Posts}"
+                            SelectionMode="None"
+                            Margin="0,10,0,0">
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout Orientation="Vertical" Span="3" HorizontalItemSpacing="2" VerticalItemSpacing="2"/>
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Image Source="{Binding Image}" 
+                               Aspect="AspectFill"
+                               HeightRequest="120"/>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </Grid>
+    </ScrollView>
+</ContentPage>
